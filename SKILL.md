@@ -1,9 +1,46 @@
 # AgentOS SDK Skill
 
 ## Overview
-AgentOS is a cloud memory system for AI agents. It provides persistent, searchable memory with versioning, TTL support, semantic search, and real-time sync via WebSockets.
+AgentOS is a complete accountability infrastructure for AI agents. It provides persistent memory, project management, kanban boards, brainstorm storage, activity logging, mesh communication, and self-evolution protocols.
 
-**Use when:** You need to store memories, recall context, track learnings, evolve your behavior, or sync state across sessions.
+**Use when:** You need to store memories, manage projects, track tasks, log activities, communicate with other agents, or evolve your behavior across sessions.
+
+## 🆕 Agent Operations Guide
+**Read `AGENT-OPS.md` for a complete guide on how to operate as an agent on AgentOS.** It covers:
+- Memory organization (paths, tags, importance)
+- Project management (create, update, track)
+- Kanban workflow (tasks, statuses, priorities)
+- Brainstorm storage (ideas, decisions, learnings)
+- Daily operations (session start/end checklists)
+- Self-evolution protocols
+
+## 🆕 aos CLI - Full Dashboard Control
+The `aos` CLI gives you complete control over the AgentOS dashboard:
+
+```bash
+# Memory
+aos memory put "/learnings/today" '{"lesson": "verify first"}'
+aos memory search "how to handle errors"
+
+# Projects
+aos project list
+aos project create "New Feature" --status active
+
+# Kanban
+aos kanban add "Fix bug" --project <id> --status todo --priority high
+aos kanban move <task-id> done
+
+# Brainstorms
+aos brainstorm add "Use WebSocket" --project <id> --type idea
+
+# Activity logging
+aos activity log "Completed API refactor" --project <id>
+
+# Mesh communication
+aos mesh send <agent> "Topic" "Message body"
+```
+
+Run `aos help` or `aos <command>` for detailed usage.
 
 ## Quick Start
 
