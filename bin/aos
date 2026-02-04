@@ -119,8 +119,10 @@ cmd_config() {
       fi
       if [ ! -f "$CONFIG_FILE" ]; then
         echo '{}' > "$CONFIG_FILE"
+        chmod 600 "$CONFIG_FILE"  # Secure permissions - only user can read/write
       fi
       jq --arg k "$key" --arg v "$value" '.[$k] = $v' "$CONFIG_FILE" > "${CONFIG_FILE}.tmp"
+      chmod 600 "${CONFIG_FILE}.tmp"
       mv "${CONFIG_FILE}.tmp" "$CONFIG_FILE"
       success "Set $key = $value"
       ;;
