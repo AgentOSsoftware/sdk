@@ -1,6 +1,6 @@
 {
   "name": "agentos-sdk",
-  "version": "3.0.0",
+  "version": "3.2.0",
   "description": "Cloud memory system for AI agents with semantic search, versioning, self-evolution framework, mistake tracking, problem registry, and mesh communication",
   "author": "MoonstoneLabs",
   "homepage": "https://agentos.software",
@@ -21,8 +21,13 @@
     "DOCS.md",
     "SELF-EVOLUTION.md",
     "agentos.sh",
+    "bin/",
+    "scripts/",
     "examples/"
   ],
+  "bin": {
+    "mesh": "bin/mesh"
+  },
   "env": {
     "AGENTOS_API_KEY": {
       "required": true,
@@ -44,6 +49,8 @@
     }
   },
   "changelog": {
+    "3.2.0": "Added bin/ folder with mesh CLI for proper installation via ClawdHub",
+    "3.1.0": "Merged mesh CLI into SDK - single unified skill for all AgentOS features",
     "3.0.0": "Complete self-evolution framework: aos_before_action (pre-task mistake check), aos_problem_solved (solutions registry), aos_checkpoint (anti-compaction), aos_session_start (context restore), aos_verify_logged (verification proof), aos_evolve_check (protocol checklist); added SELF-EVOLUTION.md comprehensive guide",
     "2.2.0": "Fixed mesh API alignment: aos_mesh_inbox, aos_mesh_outbox, aos_mesh_tasks, aos_mesh_stats, aos_mesh_activity; fixed task field names",
     "2.1.0": "Added mesh communication (agent-to-agent messaging, tasks, real-time daemon)",
