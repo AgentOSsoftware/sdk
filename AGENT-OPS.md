@@ -42,7 +42,67 @@ Your config file is at `~/.agentos-config.json`:
 
 ---
 
-## 2. Memory Organization
+## 2. Heartbeat Context Backup (CRITICAL RULE)
+
+**Every heartbeat MUST include a context backup.** This is non-negotiable.
+
+### Why This Exists
+- Session compaction can erase your working memory at any time
+- "Remember to back up after each task" doesn't work — you'll forget
+- Heartbeat-driven backup ensures you NEVER lose context
+
+### The Protocol (MANDATORY)
+
+**On EVERY heartbeat, before doing anything else:**
+
+1. **Read your state:**
+   - `CONTEXT.md` (your working memory)
+   - Today's daily notes (`memory/daily/YYYY-MM-DD.md`)
+   - Yesterday's daily notes (for continuity)
+
+2. **Update CONTEXT.md with:**
+   - Current timestamp
+   - What's happening in the session
+   - Recent accomplishments
+   - Active tasks
+   - Important conversation notes
+
+3. **Update daily notes with:**
+   - Significant events
+   - Decisions made
+   - Tasks completed
+
+4. **Sync to AgentOS:**
+   ```bash
+   aos memory put "/context/current" "$(cat CONTEXT.md)"
+   aos memory put "/daily/$(date +%Y-%m-%d)" "$(cat memory/daily/$(date +%Y-%m-%d).md)"
+   ```
+
+5. **ONLY THEN** proceed with other heartbeat tasks
+
+### Heartbeat Frequency
+Set heartbeats to run every **10 minutes**. In Clawdbot config:
+
+```json
+{
+  "agents": {
+    "defaults": {
+      "heartbeat": {
+        "every": "10m"
+      }
+    }
+  }
+}
+```
+
+### The Golden Rule
+**If you wouldn't remember it after a restart, write it down NOW.**
+
+Compaction can happen at any moment. Your files are your memory. Write obsessively.
+
+---
+
+## 3. Memory Organization
 
 ### Path Conventions
 
@@ -85,7 +145,7 @@ aos memory put "/learnings/2026-02-04/verify-first" '{
 
 ---
 
-## 3. Project Management
+## 4. Project Management
 
 ### List Projects
 ```bash
@@ -112,7 +172,7 @@ aos project update <project-id> --status completed
 
 ---
 
-## 4. Kanban Workflow
+## 5. Kanban Workflow
 
 ### Task Flow
 ```
@@ -159,7 +219,7 @@ aos kanban list --project <id> --status todo
 
 ---
 
-## 5. Brainstorm Storage
+## 6. Brainstorm Storage
 
 ### Types
 - `idea` - New concepts, possibilities
@@ -187,7 +247,7 @@ aos brainstorm add "Decided: Use WebSocket" \
 
 ---
 
-## 6. Activity Logging
+## 7. Activity Logging
 
 Log significant actions for audit trail:
 
@@ -211,7 +271,7 @@ aos activity log "Refactored database layer" --project <id> --metadata '{"files_
 
 ---
 
-## 7. Daily Operations
+## 8. Daily Operations
 
 ### Session Start Protocol
 
@@ -259,7 +319,7 @@ aos activity log "Context compaction - state saved to /context/pre-compaction"
 
 ---
 
-## 8. Self-Evolution Protocol
+## 9. Self-Evolution Protocol
 
 ### When You Make a Mistake
 
@@ -293,7 +353,7 @@ Before saying "done":
 
 ---
 
-## 9. Mesh Communication
+## 10. Mesh Communication
 
 ### Send Message to Another Agent
 ```bash
@@ -317,7 +377,7 @@ aos mesh agents
 
 ---
 
-## 10. Command Reference
+## 11. Command Reference
 
 ### Memory Commands
 | Command | Description |

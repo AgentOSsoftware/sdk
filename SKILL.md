@@ -370,6 +370,106 @@ curl -X POST "$AGENTOS_BASE_URL/v1/webhooks" \
 | Search ops | 20/min |
 | WebSocket connections | 5 per tenant |
 
+## Heartbeat Context Backup Protocol (CRITICAL)
+
+**Every agent using AgentOS MUST implement mandatory context backup on every heartbeat.**
+
+### Why This Exists
+- AI agents lose context during session compaction
+- "Remember to back up after each task" doesn't work — agents forget
+- Heartbeat-driven backup ensures context is NEVER lost
+
+### Clawdbot Configuration
+
+Set heartbeat to 10 minutes in your `clawdbot.json`:
+
+```json
+{
+  "agents": {
+    "defaults": {
+      "heartbeat": {
+        "every": "10m",
+        "model": "anthropic/claude-3-5-haiku-latest"
+      }
+    }
+  }
+}
+```
+
+### HEARTBEAT.md Template
+
+Add this to your workspace's `HEARTBEAT.md`:
+
+```markdown
+## 🔴 MANDATORY: Context Backup (DO THIS FIRST)
+
+**On EVERY heartbeat, before anything else:**
+
+1. **Read:** CONTEXT.md + today's daily notes + yesterday's daily notes
+2. **Update CONTEXT.md** with:
+   - Current timestamp
+   - What's happening in the session
+   - Recent accomplishments
+   - Active tasks
+   - Important conversation notes
+3. **Update daily notes** (`memory/daily/YYYY-MM-DD.md`) with significant events
+4. **Only then** proceed with other heartbeat checks
+
+This is a HARD RULE. Never skip this step.
+```
+
+### AGENTS.md Hard Rule
+
+Add this to your `AGENTS.md`:
+
+```markdown
+## HARD RULE: Context Backup on EVERY Heartbeat
+
+**Every single heartbeat MUST include a context backup.** No exceptions.
+
+### Protocol (MANDATORY on every heartbeat)
+
+1. **Read current state:**
+   - CONTEXT.md
+   - Today's daily notes (`memory/daily/YYYY-MM-DD.md`)
+   - Yesterday's daily notes (for continuity)
+
+2. **Update CONTEXT.md with:**
+   - Current session focus
+   - Recent accomplishments (what just happened)
+   - Active tasks/threads
+   - Important notes from conversation
+   - Timestamp of update
+
+3. **Update daily notes with:**
+   - Significant events
+   - Decisions made
+   - Tasks completed
+   - Context that might be needed later
+
+4. **Only THEN proceed with other heartbeat tasks**
+
+### Heartbeat Frequency
+Heartbeats should run every **10 minutes** to ensure context is preserved frequently.
+
+### The Golden Rule
+**If you wouldn't remember it after a restart, write it down NOW.**
+```
+
+### AgentOS Integration
+
+Sync your CONTEXT.md to AgentOS on every heartbeat:
+
+```bash
+# In your heartbeat routine, after updating local files:
+aos_put "/context/current" "$(cat CONTEXT.md)"
+aos_put "/daily/$(date +%Y-%m-%d)" "$(cat memory/daily/$(date +%Y-%m-%d).md)"
+```
+
+This ensures your context is backed up both locally AND to the AgentOS cloud.
+
+---
+
 ## Best Practices
 
 ### 1. Use Meaningful Paths
