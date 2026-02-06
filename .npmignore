@@ -1,0 +1,17 @@
+# Source files
+src/
+
+# Test files
+*.test.ts
+*.test.js
+*.test.d.ts
+dist/*.test.*
+
+# Config
+tsconfig.json
+.eslintrc.*
+vitest.config.*
+
+# Dev
+node_modules/
+.turbo/

@@ -1,0 +1,64 @@
+{
+  "name": "@agentos/sdk",
+  "version": "0.2.0",
+  "description": "Official SDK for AgentOS - AI agent memory and coordination platform",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/index.js",
+    "dist/index.d.ts",
+    "dist/mesh.js",
+    "dist/mesh.d.ts",
+    "dist/websocket.js",
+    "dist/websocket.d.ts",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "dev": "tsc -p tsconfig.json --watch",
+    "build": "tsc -p tsconfig.json",
+    "lint": "eslint . --max-warnings=0",
+    "test": "vitest run --passWithNoTests",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "socket.io-client": "^4.7.4",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@agentos/api": "workspace:*",
+    "@agentos/shared": "workspace:*",
+    "@types/node": "^22.10.2",
+    "argon2": "^0.41.1",
+    "eslint": "^9.14.0",
+    "fastify": "^5.2.1",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  },
+  "keywords": [
+    "agentos",
+    "ai",
+    "agent",
+    "memory",
+    "sdk",
+    "websocket",
+    "realtime"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/agentos-software/agentos"
+  },
+  "homepage": "https://agentos.software",
+  "bugs": {
+    "url": "https://github.com/agentos-software/agentos/issues"
+  },
+  "author": "MoonstoneLabs",
+  "license": "MIT"
+}
