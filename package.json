@@ -1,6 +1,6 @@
 {
   "name": "@agentos/sdk",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Official SDK for AgentOS - AI agent memory and coordination platform",
   "type": "module",
   "main": "dist/index.js",

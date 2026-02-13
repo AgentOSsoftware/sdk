@@ -2,6 +2,14 @@
 
 All notable changes to @agentos/sdk will be documented in this file.
 
+## [0.3.0] - 2026-02-13
+
+### Added
+- **Memory Categorization** — 8 standard categories for organizing memories
+  - Identity, Knowledge, Memory, Preferences, Projects, Operations, Secrets, Protocols
+  - Path structure and tagging guidelines documented
+  - Color-coded categories for dashboard visualization
+
 ## [0.2.0] - 2026-02-03
 
 ### Added

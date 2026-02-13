@@ -207,6 +207,43 @@ client.ws.on('mesh:task_update', (event) => {
 
 Persistent key-value store with versioning, semantic search, and TTL support.
 
+#### Memory Categorization
+
+**Every memory MUST be properly categorized.** Use these 8 standard categories:
+
+| Category | Color | Use For | Path Prefix |
+|----------|-------|---------|-------------|
+| **Identity** | 🔴 Red | Who you are, user profiles, team structure | `identity/` |
+| **Knowledge** | 🟠 Orange | Facts, research, documentation | `knowledge/` |
+| **Memory** | 🟣 Purple | Long-term memories, learnings, decisions | `memory/` |
+| **Preferences** | 🔵 Blue | User preferences, settings, style | `preferences/` |
+| **Projects** | 🟢 Green | Active work, tasks, code context | `projects/` |
+| **Operations** | 🟤 Brown | Daily logs, status, heartbeat state | `operations/` |
+| **Secrets** | ⚪ Gray | Access info, server locations (NOT actual keys!) | `secrets/` |
+| **Protocols** | 🔵 Cyan | SOPs, checklists, procedures | `protocols/` |
+
+**Path structure:** `<category>/<subcategory>/<item>`
+
+**Examples:**
+```
+identity/user/ben-profile
+knowledge/research/ai-agents-market
+memory/learnings/2026-02-mistakes
+projects/agentos/tasks
+operations/daily/2026-02-13
+protocols/deploy/checklist
+```
+
+**Tagging:** Every memory should include a primary category tag plus subcategory tags:
+```typescript
+await client.put({
+  path: 'memory/learnings/2026-02-13',
+  value: { lesson: 'Always categorize memories' },
+  tags: ['memory', 'learnings'],
+  searchable: true,
+});
+```
+
 #### Operations
 
 | Method | Description |
